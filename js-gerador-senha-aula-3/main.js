@@ -40,7 +40,10 @@ function classificaSenha(tamanhoAlfabeto){
 function geraSenha() {
     let alfabeto = '';
     if (!checkbox[0].checked && !checkbox[1].checked && !checkbox[2].checked && !checkbox[3].checked) {
+        const valorEntropia = document.querySelector('.entropia');
         campoSenha.value = "Não 🗿"
+        valorEntropia.textContent = "Um computador não deixará você NÃO colocar uma senha.";
+        forcaSenha.classList.add('fraca');
         return
     }
     if (checkbox[0].checked) {
