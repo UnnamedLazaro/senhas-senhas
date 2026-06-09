@@ -31,11 +31,18 @@ function classificaSenha(tamanhoAlfabeto){
         forcaSenha.classList.add('fraca');
     }
     const valorEntropia = document.querySelector('.entropia');
-    valorEntropia.textContent = 2**Math.floor(entropia)/(100e6*60*60*24);
+    let matemat = Math.floor(2**entropia/(100e6*60*60*24));
+    let diaDias = 'dias';
+    if (matemat == 1){diaDias = 'dia';}
+    valorEntropia.textContent = "Um computador pode levar até " + Math.floor(2**entropia/(100e6*60*60*24)) + " " + diaDias + " para descobrir essa senha.";
 }
 
 function geraSenha() {
     let alfabeto = '';
+    if (!checkbox[0].checked && !checkbox[1].checked && !checkbox[2].checked && !checkbox[3].checked) {
+        campoSenha.value = "Não 🗿"
+        return
+    }
     if (checkbox[0].checked) {
         alfabeto = alfabeto + letrasMaiusculas;
     }
